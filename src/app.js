@@ -20,6 +20,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/users', userRoutes);
 
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'UP', message: 'Backend is running correctly', timestamp: new Date().toISOString() });
+});
+
 const errorHandler = require('./middleware/errorHandler');
 app.use(errorHandler);
 
